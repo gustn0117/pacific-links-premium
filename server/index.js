@@ -1,4 +1,5 @@
 const express = require("express");
+const coolsms = require("coolsms-node-sdk").default;
 const app = express();
 
 app.use(express.json());
@@ -10,14 +11,14 @@ const SUPABASE_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNjQxNzY5MjAwLCJleHAiOjE3OTk1MzU2MDB9.pei5Gx1wqEkbcDs1CiHFuTWNuVRlcrG5dPmYdrAqDdY";
 const SUPABASE_SCHEMA = "pacific_links_premium";
 
-// 알리고 SMS 설정
-const ALIGO_API_KEY = process.env.ALIGO_API_KEY || "";
-const ALIGO_USER_ID = process.env.ALIGO_USER_ID || "";
-const ALIGO_SENDER = process.env.ALIGO_SENDER || "";
+// CoolSMS 설정
+const COOLSMS_API_KEY = process.env.COOLSMS_API_KEY || "";
+const COOLSMS_API_SECRET = process.env.COOLSMS_API_SECRET || "";
+const COOLSMS_SENDER = process.env.COOLSMS_SENDER || "";
 const ADMIN_PHONE = process.env.ADMIN_PHONE || "";
 
 async function sendSMS(data) {
-  if (!ALIGO_API_KEY || !ADMIN_PHONE) {
+  if (!COOLSMS_API_KEY || !COOLSMS_API_SECRET || !ADMIN_PHONE) {
     console.log("[SMS] 설정 미완료 - SMS 미발송");
     return;
   }
@@ -30,19 +31,13 @@ async function sendSMS(data) {
     `연락처: ${data.phone}`,
   ].join("\n");
 
-  const form = new URLSearchParams();
-  form.append("key", ALIGO_API_KEY);
-  form.append("user_id", ALIGO_USER_ID);
-  form.append("sender", ALIGO_SENDER);
-  form.append("receiver", ADMIN_PHONE);
-  form.append("msg", msg);
-
   try {
-    const res = await fetch("https://apis.aligo.in/send/", {
-      method: "POST",
-      body: form,
+    const messageService = new coolsms(COOLSMS_API_KEY, COOLSMS_API_SECRET);
+    const result = await messageService.sendOne({
+      to: ADMIN_PHONE,
+      from: COOLSMS_SENDER,
+      text: msg,
     });
-    const result = await res.json();
     console.log("[SMS] 발송 결과:", JSON.stringify(result));
   } catch (err) {
     console.error("[SMS] 발송 실패:", err.message);

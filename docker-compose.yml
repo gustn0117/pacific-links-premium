@@ -10,8 +10,8 @@ services:
   api-server:
     build: ./server
     environment:
-      - ALIGO_API_KEY=${ALIGO_API_KEY}
-      - ALIGO_USER_ID=${ALIGO_USER_ID}
-      - ALIGO_SENDER=${ALIGO_SENDER}
+      - COOLSMS_API_KEY=${COOLSMS_API_KEY}
+      - COOLSMS_API_SECRET=${COOLSMS_API_SECRET}
+      - COOLSMS_SENDER=${COOLSMS_SENDER}
       - ADMIN_PHONE=${ADMIN_PHONE}
     restart: unless-stopped

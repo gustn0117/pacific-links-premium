@@ -8,7 +8,7 @@ app.use(express.json());
 const SUPABASE_URL = "https://api.hsweb.pics/rest/v1/inquiries";
 const SUPABASE_KEY =
   process.env.SUPABASE_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNjQxNzY5MjAwLCJleHAiOjE3OTk1MzU2MDB9.pei5Gx1wqEkbcDs1CiHFuTWNuVRlcrG5dPmYdrAqDdY";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk2MTMwNTk4LCJleHAiOjIxMTE0OTA1OTh9.WQEyTukYsG90wEQOeb44ihmjZ5LX82AbuE9PzHEb994";
 const SUPABASE_SCHEMA = "pacific_links_premium";
 
 // CoolSMS 설정
